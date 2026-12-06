@@ -76,3 +76,5 @@ training/data/eval_pages.txt
 
 # Local tool that regenerates docs/demo.gif (not published)
 docs/make_demo_gif.py
+
+node_modules/

@@ -80,6 +80,12 @@ page objects. Elements inside open shadow DOM are found too.
 More runnable scripts, including a full checkout flow, error handling and a pytest suite, are in
 [examples/](examples/README.md).
 
+### Playwright with Node.js
+
+The Node.js Playwright integration is published separately as
+[`selenia-playwright`](packages/selenia-playwright/README.md). Install it with
+`npm install selenia-playwright`.
+
 ## 🎯 How matches are chosen
 - `find` raises Selenium's `NoSuchElementException` when the model is not confident (`min_score`,
   default 0.5) or when two elements fit equally well (`min_margin`, default 0.05). The message
