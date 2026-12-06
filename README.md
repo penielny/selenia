@@ -82,9 +82,35 @@ More runnable scripts, including a full checkout flow, error handling and a pyte
 
 ### Playwright with Node.js
 
-The Node.js Playwright integration is published separately as
-[`selenia-playwright`](packages/selenia-playwright/README.md). Install it with
-`npm install selenia-playwright`.
+For Node.js and Playwright projects, use the separate TypeScript package, `selenia-playwright`.
+Once its npm release is available, install it with Playwright and add a browser:
+
+```bash
+npm install selenia-playwright playwright
+npx playwright install chromium
+```
+
+```ts
+import { chromium } from "playwright";
+import { Selenia } from "selenia-playwright";
+
+const browser = await chromium.launch();
+try {
+  const page = await browser.newPage();
+  await page.goto("https://www.saucedemo.com/");
+
+  const selenia = new Selenia(page);
+  await (await selenia.find("username field")).fill("standard_user");
+  await (await selenia.find("password field")).fill("secret_sauce");
+  await (await selenia.find("the login button")).click();
+} finally {
+  await browser.close();
+}
+```
+
+The Node.js API is asynchronous: `find()` returns a Playwright `Locator`, and `findAll()` returns
+matching locators ranked best-first. It uses the same local ONNX model, downloaded on first use.
+See the [npm package README](packages/selenia-playwright/README.md) for options and details.
 
 ## 🎯 How matches are chosen
 - `find` raises Selenium's `NoSuchElementException` when the model is not confident (`min_score`,
