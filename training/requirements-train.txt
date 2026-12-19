@@ -9,6 +9,6 @@ onnxscript>=0.7
 onnxruntime>=1.29
 rapidfuzz>=3.14
 selenium>=4.51
-tokenizers>=0.23
+tokenizers>=0.23,<1
 numpy>=2
 # Do NOT add `optimum`: its ONNX exporter currently needs Transformers 4 and will downgrade it.
